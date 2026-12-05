@@ -1,0 +1,45 @@
+name: Daily Free-Tier WhatsApp & Payment Schedules
+
+on:
+  schedule:
+    # 08:30 PKT (03:30 UTC) — Morning Payment Schedule & Late Dues Check
+    - cron: '30 3 * * *'
+    # 21:30 PKT (16:30 UTC) — Daily Business & Team WhatsApp Report
+    - cron: '30 16 * * *'
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'Which job to run (morning | daily_report)'
+        required: true
+        default: 'daily_report'
+
+jobs:
+  run-scheduled-automation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine job and trigger backend endpoint
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$BACKEND_URL" ]; then
+            echo "BACKEND_URL secret not configured; skipping."
+            exit 0
+          fi
+
+          HOUR=$(date -u +%H)
+          JOB="${{ github.event.inputs.job }}"
+
+          if [ "$JOB" = "morning" ] || [ "$HOUR" = "03" ]; then
+            echo "Running morning payment due & late check..."
+            curl -fsS -X POST "$BACKEND_URL/api/payments/check-due-and-late" \
+              -H "Content-Type: application/json" \
+              -H "x-cron-secret: $CRON_SECRET" \
+              -d '{"language":"rom_ur"}'
+          else
+            echo "Running daily business & team WhatsApp report..."
+            curl -fsS -X POST "$BACKEND_URL/api/reports/daily-whatsapp" \
+              -H "Content-Type: application/json" \
+              -H "x-cron-secret: $CRON_SECRET" \
+              -d '{"language":"rom_ur"}'
+          fi

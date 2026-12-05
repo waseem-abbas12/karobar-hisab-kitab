@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: karobar-hisab-kitab
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build:deploy && cd deploy-bundle && npm install --omit=dev
+    startCommand: cd deploy-bundle && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_STORE_MODE
+        value: auto
+      - key: WHATSAPP_PROVIDER
+        value: sandbox
+      - key: GEMINI_VISION_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPER_ADMIN_WHATSAPP_PHONE
+        value: "923001234567"

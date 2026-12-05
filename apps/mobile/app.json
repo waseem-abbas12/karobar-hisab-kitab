@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Karobar & Hisab Kitab",
+    "slug": "karobar-hisab-kitab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.karobar.hisabkitab",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture parchi, receipt, and stock photos for AI ledger extraction.",
+        "NSPhotoLibraryUsageDescription": "Select parchi or receipt photos from gallery.",
+        "NSFaceIDUsageDescription": "Unlock Super Admin profit and khata screens securely."
+      }
+    },
+    "android": {
+      "package": "com.karobar.hisabkitab",
+      "permissions": [
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ]
+    },
+    "plugins": [
+      "expo-image-picker",
+      "expo-local-authentication"
+    ]
+  }
+}

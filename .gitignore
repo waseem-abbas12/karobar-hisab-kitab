@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Expo / React Native
+.expo/
+dist/
+dist-web/
+web-build/
+deploy-bundle/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Environment & Local Pilot Data
+.env
+.env.local
+.env.*.local
+apps/backend/data/pilot-db.json
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

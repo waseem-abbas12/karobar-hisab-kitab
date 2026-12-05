@@ -1,0 +1,21 @@
+{
+  "name": "karobar-hisab-kitab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal Multi-Business Operations, Ledger, Camera AI & WhatsApp Automation App (Android & iOS)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=packages/shared run build",
+    "test:shared": "npm --workspace=packages/shared test",
+    "dev:backend": "npm --workspace=apps/backend run dev",
+    "build:backend": "npm --workspace=apps/backend run build",
+    "build:deploy": "node scripts/build-deploy.mjs",
+    "test:backend": "npm --workspace=apps/backend test",
+    "start:mobile": "npm --workspace=apps/mobile run start",
+    "typecheck:mobile": "npm --workspace=apps/mobile run typecheck",
+    "test": "npm --workspace=packages/shared test && npm --workspace=apps/backend test"
+  }
+}
