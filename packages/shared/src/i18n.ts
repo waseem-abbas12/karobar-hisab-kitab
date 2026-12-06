@@ -4,9 +4,9 @@ export const SUPPORTED_LANGUAGES: readonly SupportedLanguage[] = ['rom_ur', 'ur'
 
 export const I18N_DICTIONARY = {
   app_title: {
-    rom_ur: 'Karobar & Hisab Kitab',
-    ur: 'کاروبار اور حساب کتاب',
-    en: 'Business & Ledger Hub',
+    rom_ur: 'Al Fateh Traders',
+    ur: 'الفتح ٹریڈرز',
+    en: 'Al Fateh Traders',
   },
   super_admin_hub: {
     rom_ur: 'Super Admin Command Center',

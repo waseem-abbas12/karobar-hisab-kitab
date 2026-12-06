@@ -89,7 +89,7 @@ test('evaluateScheduleStatus detects overdue weekly and one-time payments with d
     language: 'rom_ur',
     currencySymbol: 'Rs.',
     schedule: overdueOneTime,
-    orgName: 'Al-Madina Group',
+    orgName: 'Al Fateh Traders',
   });
   assert.match(reminder, /Bilal Traders/);
   assert.match(reminder, /4 din late/);
@@ -99,7 +99,7 @@ test('buildDailyReportSummary aggregates per-business and per-team metrics', () 
   const summary = buildDailyReportSummary({
     organization: {
       id: 'org-1',
-      name: 'Al-Madina Group',
+      name: 'Al Fateh Traders',
       default_language: 'rom_ur',
       currency_symbol: 'Rs.',
       whatsapp_target_phone: '923001234567',
@@ -183,6 +183,6 @@ test('buildDailyReportSummary aggregates per-business and per-team metrics', () 
   assert.equal(summary.team[0].entry_count, 2);
 
   const formatted = formatDailyWhatsAppFallback(summary);
-  assert.match(formatted, /Al-Madina Group/);
+  assert.match(formatted, /Al Fateh Traders/);
   assert.match(formatted, /Usman Bacha/);
 });

@@ -15,7 +15,7 @@ const useSupabase =
 const store = useSupabase
   ? new SupabaseStore()
   : new LocalPilotStore({
-      filePath: path.join(os.tmpdir(), 'karobar-pilot-db.json'),
+      filePath: path.join(os.tmpdir(), 'karobar-pilot-db-v2.json'),
     });
 
 const app = createApp({

@@ -48,7 +48,7 @@ export function createSeedSnapshot(): OrgSnapshot {
   return {
     organization: {
       id: DEFAULT_ORG_ID,
-      name: 'Al-Madina Multi Business',
+      name: 'Al Fateh Traders',
       default_language: 'rom_ur',
       currency_symbol: 'Rs.',
       whatsapp_target_phone: '923001234567',
@@ -110,7 +110,7 @@ export function createSeedSnapshot(): OrgSnapshot {
       {
         id: superAdminId,
         org_id: DEFAULT_ORG_ID,
-        full_name: 'Haji Sahab (Super Admin)',
+        full_name: 'Haji Rammzan (Super Admin)',
         phone: '923001234567',
         role: 'super_admin',
         preferred_language: 'rom_ur',

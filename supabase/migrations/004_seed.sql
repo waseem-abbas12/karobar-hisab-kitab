@@ -13,7 +13,7 @@ begin
   insert into public.organizations (
     id, name, default_language, currency_symbol, whatsapp_target_phone, daily_report_time, morning_alert_time
   ) values (
-    v_org_id, 'Al-Madina Multi Business', 'rom_ur', 'Rs.', '923001234567', '21:30', '08:30'
+    v_org_id, 'Al Fateh Traders', 'rom_ur', 'Rs.', '923001234567', '21:30', '08:30'
   ) on conflict (id) do nothing;
 
   insert into public.businesses (id, org_id, code, name_rom_ur, name_ur, name_en, module_type, sort_order) values
